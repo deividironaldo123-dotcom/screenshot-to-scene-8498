@@ -28,3 +28,6 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project architecture
+- Use TanStack Start file routes with shared wedding presentation in `src/components/wedding`; keep server functions in `src/lib/*.functions.ts` and secrets server-only, to preserve SSR and security.
