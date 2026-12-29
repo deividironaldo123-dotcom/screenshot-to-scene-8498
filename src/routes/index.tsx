@@ -2,7 +2,7 @@ import { createFileRoute } from '@tanstack/react-router';
 import { useSuspenseQuery, useMutation } from '@tanstack/react-query';
 import { useServerFn } from '@tanstack/react-start';
 import { weddingQuery } from '@/lib/wedding.queries';
-import { sendMessage } from '@/lib/wedding.functions';
+import { sendMessage,uploadMessagePhoto } from '@/lib/wedding.functions';
 import { messageSchema } from '@/lib/wedding.schemas';
 import { WeddingSite } from '@/components/wedding/site';
 export const Route = createFileRoute('/')({
@@ -13,4 +13,4 @@ export const Route = createFileRoute('/')({
  component:Home,
 });
 
-function Home(){const {data}=useSuspenseQuery(weddingQuery);const send=useMutation({mutationFn:useServerFn(sendMessage)});return <WeddingSite content={data.content} messages={data.messages} onMessage={async(name,message)=>{await send.mutateAsync({data:messageSchema.parse({name,message})});}}/>;}
+function Home(){const {data}=useSuspenseQuery(weddingQuery);const send=useMutation({mutationFn:useServerFn(sendMessage)});return <WeddingSite content={data.content} messages={data.messages} onMessage={async(name,message,file)=>{let image_url='';if(file){const bytes=new Uint8Array(await file.arrayBuffer());let binary='';for(let i=0;i<bytes.length;i+=0x8000)binary+=String.fromCharCode(...bytes.subarray(i,i+0x8000));image_url=(await uploadMessagePhoto({data:{mime:file.type as 'image/jpeg'|'image/png'|'image/webp',base64:btoa(binary)}})).path;}await send.mutateAsync({data:messageSchema.parse({name,message,image_url:image_url?`storage:${image_url}`:''})});}}/>;}
