@@ -6,7 +6,7 @@ import { z } from 'zod';
 import { Heart,ArrowUpRight,Users,Mail,Check,Clock,Plus,Copy,Trash2,Download,LogOut,RefreshCw,Pencil } from 'lucide-react';
 import { supabase } from '@/integrations/supabase/client';
 import { getAdmin,listInvitations,createInvitation,editInvitation,deleteInvitation,saveContent,moderateMessage } from '@/lib/wedding.functions';
-import { initialContent,withContentDefaults,type WeddingContent } from '@/lib/wedding';
+import { withContentDefaults,type WeddingContent } from '@/lib/wedding';
 import { contentSchema,inviteSchema,listSchema,safeCsvCell } from '@/lib/wedding.schemas';
 import { Dialog,DialogContent,DialogTitle,DialogDescription } from '@/components/ui/dialog';
 import { Select,SelectContent,SelectItem,SelectTrigger,SelectValue } from '@/components/ui/select';
