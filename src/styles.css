@@ -455,3 +455,27 @@ main[data-page="inicio"]>#inicio.hero{justify-content:center}
  .luxury-letter-signature{font-size:17px;margin-top:8px}
  .luxury-next{margin-top:22px;padding:14px 17px;font-size:7px}
 }
+
+
+/* Ajuste final: manter data, mensagem e assinatura dentro do papel */
+.luxury-letter{overflow:hidden}
+.luxury-letter-inner{min-height:0;padding:22px 18px 13px;justify-content:center}
+.luxury-letter-kicker{font-size:6.5px;margin-bottom:0}
+.luxury-letter-monogram{font-size:42px;line-height:1;margin:3px 0 5px}
+.luxury-letter-line{margin:0 0 8px}
+.luxury-letter-recipient-label{font-size:6px;margin:0 0 2px}
+.luxury-letter strong{font-size:clamp(21px,3vw,27px);line-height:1.02}
+.luxury-letter-message{max-width:260px;font-size:clamp(11px,1.35vw,13px)!important;line-height:1.24!important;margin:6px auto!important}
+.luxury-letter-date{margin-top:1px;padding-top:6px;font-size:6px;letter-spacing:1.7px}
+.luxury-letter-welcome{margin:5px auto 0!important;font-size:7px!important;line-height:1.25!important}
+.luxury-letter-signature{font-size:16px;margin-top:5px}
+@media(max-width:600px){
+ .luxury-letter-inner{padding:20px 15px 11px}
+ .luxury-letter-monogram{font-size:39px;margin:2px 0 4px}
+ .luxury-letter-line{margin-bottom:7px}
+ .luxury-letter strong{font-size:22px}
+ .luxury-letter-message{max-width:220px;font-size:11px!important;line-height:1.22!important;margin:5px auto!important}
+ .luxury-letter-date{font-size:5.5px;letter-spacing:1.4px;padding-top:5px}
+ .luxury-letter-welcome{font-size:6.5px!important;margin-top:4px!important}
+ .luxury-letter-signature{font-size:15px;margin-top:4px}
+}
