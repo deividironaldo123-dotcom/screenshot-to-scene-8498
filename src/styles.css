@@ -435,3 +435,23 @@ main[data-page="inicio"]>#inicio.hero{justify-content:center}
 @media(prefers-reduced-motion:reduce){
   .is-opening .luxury-letter{animation:none!important}
 }
+
+
+/* Etapa de leitura: toda a correspondência permanece dentro do cartão */
+.luxury-letter-recipient-label{font-family:var(--font-body);font-size:7px;letter-spacing:2.6px;color:#927b4e;margin:0 0 3px}
+.luxury-letter-message{max-width:285px;font-family:var(--font-editorial)!important;font-style:italic;font-size:clamp(14px,1.8vw,17px)!important;line-height:1.42!important;color:#655b49!important;margin:12px auto!important}
+.luxury-letter-date{margin-top:5px}
+.luxury-letter-welcome{font-family:var(--font-editorial)!important;font-style:italic;font-size:12px!important;line-height:1.35!important}
+.luxury-letter-signature{font-size:20px;margin-top:12px}
+.luxury-letter.is-extracted{z-index:8}
+.luxury-next{margin-top:27px;animation:luxury-fade-in .55s ease both}
+.luxury-next:hover{transform:translateY(-2px)}
+.luxury-invitation:has(.luxury-letter.is-extracted) .luxury-envelope-flap{opacity:.18}
+.luxury-invitation:has(.luxury-letter.is-extracted) .luxury-wax-seal{opacity:0;pointer-events:none}
+@media(max-width:600px){
+ .luxury-letter-inner{padding:24px 16px 17px}
+ .luxury-letter-message{max-width:235px;font-size:13px!important;line-height:1.34!important;margin:8px auto!important}
+ .luxury-letter-welcome{font-size:10px!important}
+ .luxury-letter-signature{font-size:17px;margin-top:8px}
+ .luxury-next{margin-top:22px;padding:14px 17px;font-size:7px}
+}
