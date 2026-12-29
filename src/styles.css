@@ -194,3 +194,11 @@ main[data-page="inicio"]>#inicio.hero{justify-content:center}
 @keyframes gallery-marquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}
 @media(max-width:700px){.gallery-marquee .gallery-frame{flex-basis:78vw}}
 @media(prefers-reduced-motion:reduce){.gallery-marquee{animation:none;overflow-x:auto}}
+
+/* Mural público de recados com fotografias */
+.guest-post{display:flex;flex-direction:column;gap:12px;padding:22px;border:1px solid var(--border);background:var(--card);text-align:left}
+.guest-post p{margin:0;white-space:pre-wrap;overflow-wrap:anywhere}
+.guest-post img{display:block;width:100%;max-height:420px;object-fit:cover}
+.guest-post cite{font-style:normal;font-size:12px;letter-spacing:1px;color:var(--muted-foreground)}
+.admin-message-photo{display:block;width:min(100%,360px);max-height:300px;object-fit:cover;margin:12px 0}
+.messages form input[type=file]{padding:12px;border:1px solid var(--border);background:var(--card);max-width:100%}
