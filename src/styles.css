@@ -170,3 +170,10 @@ main[data-page="historia"]>#historia{display:grid}
 .photo-caption-line{display:block;font-size:8px;letter-spacing:2px;color:var(--muted-foreground);margin-top:12px}
 .timeline-arrow{flex:0 0 42px;width:42px;height:42px;display:grid;place-items:center;border:1px solid var(--border);background:var(--card);color:var(--foreground);cursor:pointer}
 @media(max-width:700px){.site-header .nav>button:not(.nav-rsvp){font-size:14px}.gallery-timeline{gap:7px}.gallery-frame{flex-basis:78%}.gallery-frame img{height:340px}.timeline-arrow{flex-basis:32px;width:32px;height:36px}.site-header .nav.open{align-items:stretch}.site-header .nav.open>button{text-align:left}}
+
+
+/* Regras finais de visibilidade: apenas a página selecionada fica visível */
+main[data-page]>section.section{display:none}
+main[data-page="inicio"]>#bem-vindo{display:block}
+main[data-page="historia"]>#historia{display:grid}
+main[data-page="dia"]>#dia,main[data-page="manual"]>#manual,main[data-page="presentes"]>#presentes,main[data-page="galeria"]>#galeria,main[data-page="presenca"]>#presenca,main[data-page="mensagens"]>#mensagens{display:flex}
