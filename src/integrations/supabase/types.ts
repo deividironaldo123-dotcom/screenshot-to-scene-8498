@@ -119,6 +119,7 @@ export type Database = {
           approved: boolean
           created_at: string
           id: string
+          image_url: string
           message: string
           name: string
         }
@@ -127,6 +128,7 @@ export type Database = {
           approved?: boolean
           created_at?: string
           id?: string
+          image_url?: string
           message: string
           name: string
         }
@@ -134,6 +136,7 @@ export type Database = {
           approved?: boolean
           created_at?: string
           id?: string
+          image_url?: string
           message?: string
           name?: string
         }
