@@ -10,11 +10,22 @@ export function countdown(now: number) {
 export const initialContent = {
   welcome: 'Estamos preparando tudo com muito carinho para curtirmos cada momento com nossos amigos e familiares queridos!',
   story: 'Histórias de amor existem, e, às vezes, nem nós mesmos acreditamos todo o tempo que já estamos juntos. Porém, o brilho intenso e apaixonado dos nossos olhares nos faz lembrar o porquê de chegarmos até aqui sem sentir tanto o tempo passar. Vamos nos casar!',
-  venue: '', address: '', time: '', parking: '', gift_url: '', music_url: '',
-  dress: '', lodging: '', beauty: '', children: '', extra: '',
+  venue: '', address: '', time: '16h', parking: '', gift_url: '', music_url: '',
+  dress: 'Não use branco. Pedimos também que chegue no horário para aproveitar a celebração desde o início.',
+  lodging: '', beauty: '', children: '',
+  extra: 'Confirme sua presença. O convite é pessoal e não permite convidar outras pessoas. Aguarde o momento indicado para a liberação da mesa de doces. Tire muitas fotos e nos marque! A decoração faz parte do sonho dos noivos; pedimos que não retire os itens. Antes de ir, reserve um tempinho para se despedir dos noivos. Evite confusões e comentários negativos, não atrapalhe o fotógrafo e aproveite a festa!',
   timeline: [] as {title: string; date: string; description: string; photo: string}[],
   schedule: [] as {time: string; title: string}[],
   gallery: photos,
 };
 export type WeddingContent = typeof initialContent;
+export function withContentDefaults(value?: Partial<WeddingContent>): WeddingContent {
+  const merged = {...initialContent, ...value};
+  return {
+    ...merged,
+    time: merged.time?.trim() ? merged.time : initialContent.time,
+    dress: merged.dress?.trim() ? merged.dress : initialContent.dress,
+    extra: merged.extra?.trim() ? merged.extra : initialContent.extra,
+  };
+}
 export type Invitation = { id: string; name: string; kind: string; adults: number; children: number; status: string; companions: string[]; child_names: string[]; notes: string };
