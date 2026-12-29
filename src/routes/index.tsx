@@ -6,7 +6,7 @@ import { sendMessage } from '@/lib/wedding.functions';
 import { messageSchema } from '@/lib/wedding.schemas';
 import { WeddingSite } from '@/components/wedding/site';
 export const Route = createFileRoute('/')({
- head:()=>({meta:[{title:'Deividi & Ellen — 18 de julho de 2027'},{name:'description',content:'Uma vida inteira de nós. Celebre o casamento de Deividi e Ellen em 18 de julho de 2027.'},{property:'og:title',content:'Deividi & Ellen — Nosso casamento'},{property:'og:description',content:'Um convite feito com amor. 18 de julho de 2027.'},{property:'og:type',content:'website'},{name:'twitter:card',content:'summary_large_image'}]}),
+ head:()=>({meta:[{title:'Ellen & Deividi — 18 de julho de 2027'},{name:'description',content:'Uma vida inteira de nós. Celebre o casamento de Ellen e Deividi em 18 de julho de 2027.'},{property:'og:title',content:'Ellen & Deividi — Nosso casamento'},{property:'og:description',content:'Um convite feito com amor. 18 de julho de 2027.'},{property:'og:type',content:'website'},{name:'twitter:card',content:'summary_large_image'}]}),
  loader:({context})=>context.queryClient.ensureQueryData(weddingQuery),
  errorComponent:()=> <div className="admin-login"><h1>Nosso convite já volta</h1><p>Não foi possível carregar. Atualize a página para tentar novamente.</p></div>,
  notFoundComponent:()=> <p>Convite não encontrado.</p>,
