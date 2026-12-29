@@ -8,6 +8,13 @@
       "when": 1798466544752,
       "tag": "0000_wedding_invites_content",
       "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1798551821953,
+      "tag": "0001_wedding_media_access",
+      "breakpoints": true
     }
   ]
 }

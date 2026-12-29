@@ -1,0 +1,3 @@
+CREATE POLICY wedding_media_insert ON storage.objects FOR INSERT TO authenticated WITH CHECK(bucket_id='wedding-media' AND (select public.has_role((select auth.uid()),'admin')));
+CREATE POLICY wedding_media_select ON storage.objects FOR SELECT TO authenticated USING(bucket_id='wedding-media' AND (select public.has_role((select auth.uid()),'admin')));
+CREATE POLICY wedding_media_delete ON storage.objects FOR DELETE TO authenticated USING(bucket_id='wedding-media' AND (select public.has_role((select auth.uid()),'admin')));
