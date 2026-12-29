@@ -177,3 +177,10 @@ main[data-page]>section.section{display:none}
 main[data-page="inicio"]>#bem-vindo{display:block}
 main[data-page="historia"]>#historia{display:grid}
 main[data-page="dia"]>#dia,main[data-page="manual"]>#manual,main[data-page="presentes"]>#presentes,main[data-page="galeria"]>#galeria,main[data-page="presenca"]>#presenca,main[data-page="mensagens"]>#mensagens{display:flex}
+
+
+/* Ajustes da capa e avanço automático da galeria */
+main[data-page="inicio"]>#inicio.hero{justify-content:center}
+.hero-content{width:100%;box-sizing:border-box;flex:1 1 100%;align-self:center}
+.gallery-track{scroll-behavior:smooth}
+@media(prefers-reduced-motion:reduce){.gallery-track{scroll-behavior:auto}}

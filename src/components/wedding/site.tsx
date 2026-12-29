@@ -18,6 +18,17 @@ export function WeddingSite({content = initialContent, invitation = null, onResp
  const [playing,setPlaying] = useState(false);
  const audio = useRef<HTMLAudioElement>(null);
  useEffect(()=>{setReady(true); setTime(countdown(Date.now())); const timer=setInterval(()=>setTime(countdown(Date.now())),1000); return ()=>clearInterval(timer);},[]);
+ useEffect(()=>{
+  if(page!=="galeria" || gallery!==null || galleryPhotos.length<2)return;
+  const timer=window.setInterval(()=>{
+   const track=document.querySelector<HTMLElement>(".gallery-track");
+   if(!track || track.matches(":hover") || track.contains(document.activeElement))return;
+   const atEnd=track.scrollLeft+track.clientWidth>=track.scrollWidth-24;
+   if(atEnd)track.scrollTo({left:0,behavior:"smooth"});
+   else track.scrollBy({left:Math.max(260,track.clientWidth*0.72),behavior:"smooth"});
+  },3000);
+  return ()=>window.clearInterval(timer);
+ },[page,gallery,galleryPhotos.length]);
  const galleryPhotos=content.gallery.length ? content.gallery : photos;
  async function respond(form: HTMLFormElement){
   if(!invitation || !onRespond)return;
