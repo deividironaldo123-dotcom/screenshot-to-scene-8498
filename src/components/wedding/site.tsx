@@ -18,6 +18,7 @@ export function WeddingSite({content = initialContent, invitation = null, onResp
  const [playing,setPlaying] = useState(false);
  const audio = useRef<HTMLAudioElement>(null);
  useEffect(()=>{setReady(true); setTime(countdown(Date.now())); const timer=setInterval(()=>setTime(countdown(Date.now())),1000); return ()=>clearInterval(timer);},[]);
+ const galleryPhotos=content.gallery.length ? content.gallery : photos;
  useEffect(()=>{
   if(page!=="galeria" || gallery!==null || galleryPhotos.length<2)return;
   const timer=window.setInterval(()=>{
@@ -29,7 +30,6 @@ export function WeddingSite({content = initialContent, invitation = null, onResp
   },3000);
   return ()=>window.clearInterval(timer);
  },[page,gallery,galleryPhotos.length]);
- const galleryPhotos=content.gallery.length ? content.gallery : photos;
  async function respond(form: HTMLFormElement){
   if(!invitation || !onRespond)return;
   setBusy(true);setNotice('');const data=new FormData(form);
