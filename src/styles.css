@@ -184,3 +184,13 @@ main[data-page="inicio"]>#inicio.hero{justify-content:center}
 .hero-content{width:100%;box-sizing:border-box;flex:1 1 100%;align-self:center}
 .gallery-track{scroll-behavior:smooth}
 @media(prefers-reduced-motion:reduce){.gallery-track{scroll-behavior:auto}}
+
+
+/* Galeria em movimento contínuo */
+.gallery-track{overflow:hidden;scroll-snap-type:none;scroll-behavior:auto}
+.gallery-marquee{display:flex;align-items:flex-start;gap:24px;width:max-content;animation:gallery-marquee 42s linear infinite;will-change:transform}
+.gallery-track:hover .gallery-marquee,.gallery-track:focus-within .gallery-marquee{animation-play-state:paused}
+.gallery-marquee .gallery-frame{flex:0 0 min(31vw,300px);scroll-snap-align:none}
+@keyframes gallery-marquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@media(max-width:700px){.gallery-marquee .gallery-frame{flex-basis:78vw}}
+@media(prefers-reduced-motion:reduce){.gallery-marquee{animation:none;overflow-x:auto}}
