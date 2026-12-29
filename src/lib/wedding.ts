@@ -13,7 +13,7 @@ export const initialContent = {
   venue: '', address: '', time: '16h', parking: '', gift_url: '', music_url: '',
   dress: 'Não use branco. Pedimos também que chegue no horário para aproveitar a celebração desde o início.',
   lodging: '', beauty: '', children: '',
-  extra: 'Confirme sua presença. O convite é pessoal e não permite convidar outras pessoas. Aguarde o momento indicado para a liberação da mesa de doces. Tire muitas fotos e nos marque! A decoração faz parte do sonho dos noivos; pedimos que não retire os itens. Antes de ir, reserve um tempinho para se despedir dos noivos. Evite confusões e comentários negativos, não atrapalhe o fotógrafo e aproveite a festa!,'
+  extra: 'Confirme sua presença. O convite é pessoal e não permite convidar outras pessoas. Aguarde o momento indicado para a liberação da mesa de doces. Tire muitas fotos e nos marque! A decoração faz parte do sonho dos noivos; pedimos que não retire os itens. Antes de ir, reserve um tempinho para se despedir dos noivos. Evite confusões e comentários negativos, não atrapalhe o fotógrafo e aproveite a festa!',
   timeline: [] as {title: string; date: string; description: string; photo: string}[],
   schedule: [] as {time: string; title: string}[],
   gallery: photos,
