@@ -308,3 +308,130 @@ main[data-page="inicio"]>#inicio.hero{justify-content:center}
 @media(prefers-reduced-motion:reduce){
   .is-opening .luxury-letter,.is-opening .luxury-envelope-flap,.is-opening .luxury-wax-seal,.is-opening .luxury-envelope-front{animation:none!important}
 }
+
+
+/* Redesign editorial da carta: mensagem integrada ao papel */
+.luxury-letter{
+  overflow:visible;
+  background:
+    radial-gradient(ellipse at 50% 0%,rgba(255,255,255,.96),transparent 54%),
+    linear-gradient(118deg,#fffdf8 0%,#f7f0e3 48%,#e9dfcb 100%);
+  border:1px solid rgba(255,255,255,.9);
+  box-shadow:0 18px 42px rgba(25,20,13,.27),inset 0 0 0 1px rgba(176,151,102,.18),inset 0 0 0 7px rgba(255,255,255,.34);
+}
+.luxury-letter:before{
+  content:"";
+  position:absolute;
+  inset:12px;
+  border:1px solid rgba(166,139,91,.52);
+  pointer-events:none;
+}
+.luxury-letter:after{
+  content:"✧";
+  position:absolute;
+  top:14px;
+  left:50%;
+  transform:translateX(-50%);
+  color:#a88b55;
+  font-size:14px;
+  line-height:1;
+}
+.luxury-letter-inner{
+  position:relative;
+  z-index:1;
+  width:100%;
+  height:100%;
+  box-sizing:border-box;
+  padding:30px 25px 20px;
+  justify-content:center;
+  gap:0;
+}
+.luxury-letter-kicker{
+  font-family:var(--font-body);
+  font-size:7px;
+  letter-spacing:2.8px;
+  color:#91794d;
+  margin-bottom:2px;
+}
+.luxury-letter-monogram{
+  font-family:var(--font-editorial);
+  font-size:clamp(42px,6vw,59px);
+  line-height:1;
+  margin:5px 0 8px;
+  color:#263b30;
+}
+.luxury-letter-line{
+  width:58px;
+  height:1px;
+  margin:0 0 12px;
+  background:linear-gradient(90deg,transparent,#b49a62,transparent);
+}
+.luxury-letter strong{
+  font-family:var(--font-editorial);
+  font-size:clamp(24px,3.7vw,32px);
+  line-height:1.05;
+  font-weight:500;
+  letter-spacing:.2px;
+  color:#263b30;
+}
+.luxury-letter-message{
+  max-width:285px;
+  margin:10px auto 10px!important;
+  font-family:var(--font-editorial)!important;
+  font-size:clamp(13px,1.75vw,16px)!important;
+  font-style:italic;
+  line-height:1.35!important;
+  letter-spacing:.05px;
+  color:#655b49!important;
+  text-wrap:pretty;
+}
+.luxury-letter-date{
+  display:block;
+  margin-top:2px;
+  padding-top:9px;
+  border-top:1px solid rgba(166,139,91,.38);
+  font-family:var(--font-body);
+  font-size:7px;
+  letter-spacing:2.1px;
+  color:#927b4e;
+}
+.luxury-letter-welcome{
+  max-width:250px;
+  margin:7px auto 0!important;
+  font-family:var(--font-body)!important;
+  font-size:8px!important;
+  line-height:1.35!important;
+  letter-spacing:.2px;
+  color:#766b58!important;
+}
+.luxury-letter-signature{
+  margin-top:9px;
+  font-family:var(--font-editorial);
+  font-size:18px;
+  font-style:italic;
+  color:#987b48;
+}
+.luxury-scene{height:clamp(285px,42vh,370px)}
+.luxury-letter{height:91%;bottom:5%;left:6%;right:6%}
+.is-opening .luxury-letter{animation:luxury-card-rise 3.7s cubic-bezier(.2,.72,.18,1) .78s forwards}
+@keyframes luxury-card-rise{
+  0%{transform:translateY(0) scale(1);z-index:3}
+  42%{transform:translateY(-104px) scale(1.025);z-index:8}
+  62%{transform:translateY(-104px) scale(1.025);z-index:8}
+  100%{transform:translateY(-188px) scale(1.09);z-index:8}
+}
+@media(max-width:600px){
+  .luxury-scene{height:clamp(290px,40vh,340px)}
+  .luxury-letter{height:92%;left:5%;right:5%;bottom:4%}
+  .luxury-letter-inner{padding:28px 17px 18px}
+  .luxury-letter:before{inset:10px}
+  .luxury-letter-monogram{font-size:47px;margin:5px 0 7px}
+  .luxury-letter-message{max-width:235px;font-size:13px!important;line-height:1.32!important;margin:8px auto!important}
+  .luxury-letter strong{font-size:25px}
+  .luxury-letter-signature{font-size:17px;margin-top:8px}
+  .luxury-letter-date{font-size:6px;letter-spacing:1.7px;padding-top:7px}
+  .luxury-letter-welcome{font-size:7px!important}
+}
+@media(prefers-reduced-motion:reduce){
+  .is-opening .luxury-letter{animation:none!important}
+}
