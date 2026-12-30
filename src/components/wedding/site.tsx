@@ -1,4 +1,4 @@
-import { useEffect, useState, useRef } from 'react';
+import { useEffect, useState } from 'react';
 import { Link } from '@tanstack/react-router';
 import { ArrowDown, ArrowUpRight, Heart, CalendarDays, MapPin, Clock3, Gift, Shirt, BedDouble, Car, Baby, Sparkles, Menu, X, Music2, VolumeX, ChevronLeft, ChevronRight, Mail, House, BookOpen, ClipboardList, Images, MessageCircle, ChevronUp } from 'lucide-react';
 import { Dialog, DialogContent, DialogTitle, DialogDescription } from '@/components/ui/dialog';
