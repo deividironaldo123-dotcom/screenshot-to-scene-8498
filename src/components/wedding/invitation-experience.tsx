@@ -10,8 +10,7 @@ export function InvitationExperience({ invitation, onContinue }: { invitation: I
   const ready = stage === 'ready';
 
   function openInvitation() {
-    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    setStage(reducedMotion ? 'ready' : 'opening');
+    setStage(window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'ready' : 'opening');
   }
 
   return (
@@ -24,16 +23,16 @@ export function InvitationExperience({ invitation, onContinue }: { invitation: I
       </header>
 
       <div className="editorial-invitation-intro">
-        <span>UMA CELEBRAÇÃO, UMA HISTÓRIA, UM NOVO COMEÇO</span>
-        <h1>Um convite <em>especial</em></h1>
-        <p>Preparamos cada detalhe com carinho para compartilhar este dia com você.</p>
+        <span>COM CARINHO, PREPARAMOS ALGO ESPECIAL</span>
+        <h1>Um convite <em>para você</em></h1>
       </div>
 
       <div className="luxury-scene editorial-scene">
         <div className="luxury-envelope">
           <div className="luxury-envelope-back" />
+          <div className="editorial-envelope-lining" aria-hidden="true" />
           <div
-            className={`luxury-letter ${ready ? 'is-extracted' : ''}`}
+            className="luxury-letter"
             onAnimationEnd={(event) => {
               if (opening && event.animationName === 'editorial-letter-rise') setStage('ready');
             }}
@@ -47,13 +46,15 @@ export function InvitationExperience({ invitation, onContinue }: { invitation: I
               <p className="luxury-letter-message">
                 Existem pessoas que tornam a nossa caminhada mais especial. Você é uma delas! Queremos compartilhar com você um dos dias mais importantes das nossas vidas.
               </p>
-              <span className="luxury-letter-date">18 DE JULHO DE 2027</span>
+              <span className="luxury-letter-date">18 DE JULHO DE 2027 · 16 HORAS</span>
               <p className="luxury-letter-welcome">
                 {invitation.kind === 'individual' ? 'Será uma alegria ter você conosco.' : 'Será uma alegria ter vocês conosco.'}
               </p>
               <span className="luxury-letter-signature">Ellen & Deividi</span>
             </div>
           </div>
+          <div className="editorial-envelope-side editorial-envelope-side-left" aria-hidden="true" />
+          <div className="editorial-envelope-side editorial-envelope-side-right" aria-hidden="true" />
           <div className="luxury-envelope-front" />
           <div className="luxury-envelope-flap" />
           <img className="luxury-wax-seal" src="/seal-ed.svg" alt="Lacre de cera dourada com o monograma E e D" />
@@ -62,8 +63,8 @@ export function InvitationExperience({ invitation, onContinue }: { invitation: I
 
       {!ready ? (
         <button className="luxury-open editorial-invitation-action" type="button" onClick={openInvitation} disabled={opening}>
-          <span>ABRIR MEU CONVITE</span>
-          <ArrowUpRight size={16} aria-hidden="true" />
+          <span>{opening ? 'ABRINDO SEU CONVITE' : 'ABRIR MEU CONVITE'}</span>
+          {!opening && <ArrowUpRight size={16} aria-hidden="true" />}
         </button>
       ) : (
         <button className="luxury-open luxury-next editorial-invitation-action" type="button" onClick={onContinue}>
