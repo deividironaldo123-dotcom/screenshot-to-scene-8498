@@ -525,3 +525,284 @@ main[data-page="inicio"]>#inicio.hero{justify-content:center}
  .explore-invitation{font-size:17px;margin-top:24px;max-width:360px}
 }
 @media(prefers-reduced-motion:reduce){.explore-invitation svg{animation:none}}
+
+/* Convite editorial — papelaria clássica, lacre de cera e composição responsiva */
+.editorial-invitation{
+  min-height:100svh;
+  min-height:100dvh;
+  box-sizing:border-box;
+  padding:104px 20px 62px;
+  justify-content:center;
+  gap:0;
+  background:#202b24;
+}
+.editorial-invitation .luxury-backdrop{
+  object-position:center 48%;
+  filter:brightness(.3) saturate(.58);
+}
+.editorial-invitation .luxury-veil{
+  background:
+    radial-gradient(ellipse at 50% 44%,rgba(38,48,39,.2),rgba(12,19,15,.78) 82%),
+    linear-gradient(180deg,rgba(12,18,14,.5),rgba(12,18,14,.12) 45%,rgba(12,18,14,.62));
+}
+.editorial-invitation-header{
+  position:absolute;
+  top:28px;
+  left:clamp(20px,5vw,76px);
+  right:clamp(20px,5vw,76px);
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:16px;
+  color:rgba(248,243,232,.82);
+  font:500 9px/1.4 var(--font-body);
+  letter-spacing:2.5px;
+}
+.editorial-invitation-header i{color:#c4a66c;font-style:normal}
+.editorial-invitation-intro{
+  position:relative;
+  z-index:1;
+  width:min(100%,560px);
+  margin:0 auto 26px;
+  text-align:center;
+  animation:editorial-intro-in .8s ease both;
+}
+.editorial-invitation-intro>span{
+  color:#d4c29b;
+  font:500 8px/1.6 var(--font-body);
+  letter-spacing:2.3px;
+}
+.editorial-invitation-intro h1{
+  margin:9px 0 5px;
+  color:#f6f0e5;
+  font:400 clamp(32px,5vw,49px)/1.08 var(--font-editorial);
+}
+.editorial-invitation-intro h1 em{color:#d1b77f;font-weight:400}
+.editorial-invitation-intro p{
+  max-width:390px;
+  margin:8px auto 0;
+  color:rgba(246,240,229,.76);
+  font:400 12px/1.65 var(--font-body);
+}
+.editorial-scene{
+  width:min(88vw,460px);
+  height:clamp(300px,43svh,390px);
+  flex:0 0 auto;
+  perspective:1500px;
+}
+.editorial-scene .luxury-envelope{filter:drop-shadow(0 25px 34px rgba(0,0,0,.4))}
+.editorial-scene .luxury-envelope-back{
+  background:
+    linear-gradient(145deg,rgba(255,255,255,.28),transparent 25%),
+    repeating-linear-gradient(0deg,rgba(112,91,58,.025) 0 1px,transparent 1px 3px),
+    linear-gradient(135deg,#eee5d4 0%,#d9ccb2 55%,#c8b995 100%);
+  border:1px solid rgba(255,255,255,.48);
+  border-radius:2px;
+  box-shadow:inset 0 0 0 1px rgba(119,96,58,.12);
+}
+.editorial-scene .luxury-envelope-front{
+  background:
+    linear-gradient(135deg,rgba(255,255,255,.2),transparent 45%),
+    linear-gradient(145deg,#e9dfcc,#c9b995);
+  filter:drop-shadow(0 -2px 3px rgba(75,57,32,.16));
+}
+.editorial-scene .luxury-envelope-flap{
+  height:65%;
+  background:linear-gradient(155deg,#f4ecdd 0%,#ded1b7 70%,#cbbd9e 100%);
+  filter:drop-shadow(0 5px 4px rgba(48,37,21,.14));
+}
+.editorial-scene .luxury-letter{
+  left:5%;
+  right:5%;
+  bottom:3%;
+  height:94%;
+  overflow:hidden;
+  border:1px solid rgba(255,255,255,.92);
+  background:
+    radial-gradient(ellipse at 50% 0%,rgba(255,255,255,.98),transparent 57%),
+    repeating-linear-gradient(0deg,rgba(125,101,65,.018) 0 1px,transparent 1px 4px),
+    linear-gradient(125deg,#fffdf8 0%,#f7f1e7 52%,#eee4d2 100%);
+  color:#29382f;
+  box-shadow:0 18px 38px rgba(22,18,12,.25),inset 0 0 0 5px rgba(255,255,255,.4);
+  transform:translateY(0);
+}
+.editorial-scene .luxury-letter:before{
+  content:"";
+  position:absolute;
+  inset:12px;
+  border:1px solid rgba(166,139,91,.48);
+  pointer-events:none;
+}
+.editorial-scene .luxury-letter:after{
+  content:"✧";
+  position:absolute;
+  top:14px;
+  left:50%;
+  transform:translateX(-50%);
+  color:#a88b55;
+  font-size:12px;
+}
+.editorial-scene .luxury-letter-inner{
+  position:relative;
+  z-index:1;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  box-sizing:border-box;
+  width:100%;
+  height:100%;
+  padding:25px 24px 18px;
+  gap:0;
+  text-align:center;
+}
+.editorial-scene .luxury-letter-kicker,
+.editorial-scene .luxury-letter-recipient-label{
+  color:#8d754c;
+  font:500 7px/1.5 var(--font-body);
+  letter-spacing:2.1px;
+}
+.editorial-scene .luxury-letter-monogram{
+  margin:4px 0 5px;
+  color:#29382f;
+  font:400 clamp(40px,6vw,54px)/1 var(--font-editorial);
+  letter-spacing:-1px;
+}
+.editorial-scene .luxury-letter-monogram i{color:#b59a64;font-style:italic;font-size:.65em}
+.editorial-scene .luxury-letter-line{
+  width:48px;
+  height:1px;
+  margin:0 0 9px;
+  background:linear-gradient(90deg,transparent,#b49a62,transparent);
+}
+.editorial-scene .luxury-letter strong{
+  max-width:100%;
+  margin-top:2px;
+  color:#29382f;
+  font:400 clamp(23px,3.7vw,31px)/1.08 var(--font-editorial);
+  overflow-wrap:anywhere;
+}
+.editorial-scene .luxury-letter-message{
+  max-width:292px;
+  margin:9px auto 9px!important;
+  color:#655b49!important;
+  font:italic 400 clamp(12px,1.55vw,15px)/1.38 var(--font-editorial)!important;
+  letter-spacing:.05px;
+  text-wrap:pretty;
+}
+.editorial-scene .luxury-letter-date{
+  display:block;
+  margin-top:1px;
+  padding-top:7px;
+  border-top:1px solid rgba(166,139,91,.38);
+  color:#927b4e;
+  font:500 7px/1.5 var(--font-body);
+  letter-spacing:1.8px;
+}
+.editorial-scene .luxury-letter-welcome{
+  margin:6px auto 0!important;
+  color:#766b58!important;
+  font:italic 400 11px/1.35 var(--font-editorial)!important;
+}
+.editorial-scene .luxury-letter-signature{
+  margin-top:7px;
+  color:#987b48;
+  font:italic 400 19px/1.1 var(--font-editorial);
+}
+.editorial-scene .luxury-wax-seal{
+  top:52%;
+  width:88px;
+  height:88px;
+  filter:drop-shadow(0 5px 7px rgba(45,31,13,.46)) drop-shadow(0 1px 1px rgba(255,244,211,.35));
+}
+.editorial-invitation.is-opening .luxury-envelope-flap{
+  animation:editorial-flap-open 1.15s cubic-bezier(.2,.7,.2,1) .12s forwards;
+  z-index:6;
+}
+.editorial-invitation.is-opening .luxury-wax-seal{
+  animation:editorial-wax-release .55s ease-in .08s forwards;
+}
+.editorial-invitation.is-opening .luxury-letter{
+  animation:editorial-letter-rise 3.55s cubic-bezier(.2,.72,.18,1) .52s forwards;
+}
+.editorial-invitation.is-opening .luxury-envelope-front{
+  animation:editorial-front-soften .8s ease 2.4s forwards;
+}
+@keyframes editorial-flap-open{0%{transform:rotateX(0)}100%{transform:rotateX(180deg);z-index:1}}
+@keyframes editorial-wax-release{to{opacity:0;transform:translate(-50%,-50%) scale(1.22) rotate(9deg);filter:blur(2px)}}
+@keyframes editorial-letter-rise{
+  0%{transform:translateY(0) scale(1);z-index:3}
+  43%{transform:translateY(-clamp(105px,17svh,155px)) scale(1.015);z-index:8}
+  64%{transform:translateY(-clamp(105px,17svh,155px)) scale(1.015);z-index:8}
+  100%{transform:translateY(-clamp(125px,20svh,180px)) scale(1.035);z-index:8}
+}
+@keyframes editorial-front-soften{to{opacity:.16}}
+@keyframes editorial-intro-in{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+.editorial-invitation.is-ready .luxury-letter{
+  z-index:8;
+  transform:translateY(clamp(-180px,-20svh,-125px)) scale(1.035);
+}
+.editorial-invitation.is-ready .luxury-envelope-flap{opacity:.12}
+.editorial-invitation.is-ready .luxury-wax-seal{opacity:0;pointer-events:none}
+.editorial-invitation-action{
+  min-height:48px;
+  margin-top:24px;
+  padding:15px 23px;
+  border:1px solid rgba(211,190,145,.78);
+  background:rgba(25,37,29,.62);
+  color:#f7f1e6;
+  font:500 8px/1.3 var(--font-body);
+  letter-spacing:2px;
+}
+.editorial-invitation-action:hover{background:rgba(190,164,108,.16);border-color:#e1c991}
+.editorial-invitation-action:focus-visible{outline:2px solid #e4ce9d;outline-offset:4px}
+.editorial-invitation-action:disabled{opacity:.7;cursor:progress}
+.editorial-invitation-footer{
+  position:absolute;
+  bottom:20px;
+  left:12px;
+  right:12px;
+  margin:0;
+  color:rgba(247,241,230,.55);
+  font:500 7px/1.5 var(--font-body);
+  letter-spacing:2px;
+  text-align:center;
+}
+@media(max-width:600px){
+  .editorial-invitation{padding:92px 14px 60px}
+  .editorial-invitation-header{top:19px;font-size:7px;letter-spacing:1.7px}
+  .editorial-invitation-intro{margin-bottom:18px}
+  .editorial-invitation-intro>span{font-size:7px;letter-spacing:1.5px}
+  .editorial-invitation-intro h1{font-size:34px}
+  .editorial-invitation-intro p{max-width:300px;font-size:11px}
+  .editorial-scene{width:min(91vw,410px);height:clamp(300px,42svh,355px)}
+  .editorial-scene .luxury-letter-inner{padding:22px 16px 14px}
+  .editorial-scene .luxury-letter-monogram{font-size:40px;margin:3px 0 4px}
+  .editorial-scene .luxury-letter-line{margin-bottom:7px}
+  .editorial-scene .luxury-letter strong{font-size:23px}
+  .editorial-scene .luxury-letter-message{max-width:245px;font-size:12px!important;line-height:1.32!important;margin:7px auto!important}
+  .editorial-scene .luxury-letter-date{font-size:6px;letter-spacing:1.45px;padding-top:6px}
+  .editorial-scene .luxury-letter-welcome{font-size:10px!important;margin-top:5px!important}
+  .editorial-scene .luxury-letter-signature{font-size:17px;margin-top:6px}
+  .editorial-scene .luxury-wax-seal{width:72px;height:72px}
+  .editorial-invitation-action{margin-top:20px;padding:14px 17px;font-size:7px;letter-spacing:1.6px}
+  .editorial-invitation.is-ready .luxury-letter{transform:translateY(-clamp(120px,18svh,155px)) scale(1.025)}
+}
+@media(max-height:680px){
+  .editorial-invitation{padding-top:78px;padding-bottom:52px}
+  .editorial-invitation-intro{margin-bottom:12px}
+  .editorial-invitation-intro h1{font-size:30px}
+  .editorial-invitation-intro p{font-size:10px;margin-top:5px}
+  .editorial-scene{height:clamp(270px,44svh,320px)}
+  .editorial-scene .luxury-letter-inner{padding-top:17px;padding-bottom:10px}
+  .editorial-scene .luxury-letter-message{font-size:11px!important;line-height:1.25!important;margin:5px auto!important}
+  .editorial-scene .luxury-letter-signature{margin-top:4px}
+}
+@media(prefers-reduced-motion:reduce){
+  .editorial-invitation-intro{animation:none}
+  .editorial-invitation.is-opening .luxury-letter,
+  .editorial-invitation.is-opening .luxury-envelope-flap,
+  .editorial-invitation.is-opening .luxury-wax-seal,
+  .editorial-invitation.is-opening .luxury-envelope-front{animation:none!important}
+  .editorial-invitation.is-ready .luxury-letter{transition:none}
+}
