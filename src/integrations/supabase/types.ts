@@ -121,6 +121,7 @@ export type Database = {
           id: string
           message: string
           name: string
+          photos: string[]
         }
         ComputedFields: never
         Insert: {
@@ -129,6 +130,7 @@ export type Database = {
           id?: string
           message: string
           name: string
+          photos?: string[]
         }
         Update: {
           approved?: boolean
@@ -136,6 +138,7 @@ export type Database = {
           id?: string
           message?: string
           name?: string
+          photos?: string[]
         }
         Relationships: []
       }

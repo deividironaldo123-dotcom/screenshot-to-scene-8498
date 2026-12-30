@@ -15,6 +15,13 @@
       "when": 1798551821953,
       "tag": "0001_wedding_media_access",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1798589051705,
+      "tag": "0002_message_photos",
+      "breakpoints": true
     }
   ]
 }

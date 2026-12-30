@@ -2,7 +2,7 @@ import { z } from 'zod';
 const name=z.string().trim().min(1).max(100);
 export const tokenSchema=z.string().regex(/^[a-f0-9]{64}$/);
 export const responseSchema=z.object({token:tokenSchema,status:z.enum(['yes','no']),companions:z.array(name).max(29),children:z.array(name).max(30),notes:z.string().trim().max(1000)});
-export const messageSchema=z.object({name,message:z.string().trim().min(2).max(2000)});
+export const messageSchema=z.object({name,message:z.string().trim().min(2).max(2000),photos:z.array(z.string().regex(/^[a-f0-9-]{36}\.(jpg|png|webp)$/)).max(4).default([])});
 export const inviteSchema=z.object({name,kind:z.enum(['individual','casal','familia','grupo']),adults:z.number().int().min(1).max(30),children:z.number().int().min(0).max(30)});
 const mediaUrl=z.string().max(2000).refine(v=>!v || v.startsWith('/__l5e/assets-v1/') || /^storage:[a-f0-9-]{36}\.(jpg|jpeg|png|webp|mp3|m4a|ogg)$/.test(v) || (()=>{try{return new URL(v).protocol==='https:';}catch{return false;}})(),'Use um endereço HTTPS válido.');
 const text=z.string().max(5000);

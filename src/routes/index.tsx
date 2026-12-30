@@ -13,4 +13,4 @@ export const Route = createFileRoute('/')({
  component:Home,
 });
 
-function Home(){const {data}=useSuspenseQuery(weddingQuery);const send=useMutation({mutationFn:useServerFn(sendMessage)});return <WeddingSite content={data.content} messages={data.messages} onMessage={async(name,message)=>{await send.mutateAsync({data:messageSchema.parse({name,message})});}}/>;}
+function Home(){const {data}=useSuspenseQuery(weddingQuery);const send=useMutation({mutationFn:useServerFn(sendMessage)});return <WeddingSite content={data.content} messages={data.messages} onMessage={async(name,message,photos)=>{await send.mutateAsync({data:messageSchema.parse({name,message,photos})});}}/>;}

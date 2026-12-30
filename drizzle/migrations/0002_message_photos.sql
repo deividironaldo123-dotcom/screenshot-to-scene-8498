@@ -1,0 +1,1 @@
+ALTER TABLE public.wedding_messages ADD COLUMN photos text[] NOT NULL DEFAULT '{}'; ALTER TABLE public.wedding_messages ALTER COLUMN approved SET DEFAULT true;
