@@ -1,5 +1,5 @@
 import { createFileRoute, Link, notFound } from '@tanstack/react-router';
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { useSuspenseQuery,useMutation,useQueryClient } from '@tanstack/react-query';
 import { useServerFn } from '@tanstack/react-start';
 import { Heart } from 'lucide-react';
@@ -15,10 +15,10 @@ export const Route=createFileRoute('/convite/$token')({
  errorComponent:()=> <div className="admin-login"><h1>O convite já volta</h1><p>Atualize a página para tentar novamente.</p></div>,component:InvitationPage,
 });
 function InvitationPage(){
- const {token}=Route.useParams();const {data:invite}=useSuspenseQuery(invitationQuery(token));const {data:wedding}=useSuspenseQuery(weddingQuery);const [continued,setContinued]=useState(false);
+ const {token}=Route.useParams();const {data:invite}=useSuspenseQuery(invitationQuery(token));const {data:wedding}=useSuspenseQuery(weddingQuery);const [continued,setContinued]=useState(false);const [musicStarted,setMusicStarted]=useState(false);const audioRef=useRef<HTMLAudioElement>(null);
  const client=useQueryClient();const visit=useMutation({mutationFn:useServerFn(recordVisit)});const respond=useMutation({mutationFn:useServerFn(saveResponse)});const message=useMutation({mutationFn:useServerFn(sendMessage)});
  useEffect(()=>{visit.mutate({data:token});},[token]);
  if(!invite)return null;
- if(!continued)return <InvitationExperience invitation={invite} onContinue={()=>setContinued(true)}/>;
- return <WeddingSite content={wedding.content} invitation={invite} messages={wedding.messages} onRespond={async(status,companions,children,notes)=>{await respond.mutateAsync({data:responseSchema.parse({token,status,companions,children,notes})});await client.invalidateQueries({queryKey:['invitation',token]});}} onMessage={async(name,text,photos)=>{await message.mutateAsync({data:messageSchema.parse({name,message:text,photos})});}}/>;
+ const continueToSite=async()=>{const player=audioRef.current;if(player&&wedding.content.music_url){player.volume=0.5;try{await player.play();setMusicStarted(true);}catch{setMusicStarted(false);}}setContinued(true);};
+ return <><audio ref={audioRef} src={wedding.content.music_url||undefined} loop preload="auto" />{!continued?<InvitationExperience invitation={invite} onContinue={continueToSite}/>:<WeddingSite content={wedding.content} invitation={invite} messages={wedding.messages} audioElement={audioRef.current} initialMusicPlaying={musicStarted} onRespond={async(status,companions,children,notes)=>{await respond.mutateAsync({data:responseSchema.parse({token,status,companions,children,notes})});await client.invalidateQueries({queryKey:['invitation',token]});}} onMessage={async(name,text,photos)=>{await message.mutateAsync({data:messageSchema.parse({name,message:text,photos})});}}/>}</>;
 }
