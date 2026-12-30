@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { ArrowUpRight } from 'lucide-react';
-import type { Invitation } from '@/lib/wedding';
+import { photos, type Invitation } from '@/lib/wedding';
 
 type Stage = 'closed' | 'opening' | 'ready';
 
@@ -16,7 +16,7 @@ export function InvitationExperience({ invitation, onContinue }: { invitation: I
 
   return (
     <main className={`luxury-invitation editorial-invitation ${opening ? 'is-opening' : ''} ${ready ? 'is-ready' : ''}`}>
-      <img className="luxury-backdrop" src="/images/wedding-cover.jpg" alt="" aria-hidden="true" />
+      <img className="luxury-backdrop" src={photos[0]} alt="" aria-hidden="true" />
       <div className="luxury-veil" aria-hidden="true" />
       <header className="editorial-invitation-header" aria-label="Ellen e Deividi">
         <span>ELLEN <i>&</i> DEIVIDI</span>
@@ -47,7 +47,7 @@ export function InvitationExperience({ invitation, onContinue }: { invitation: I
               <p className="luxury-letter-message">
                 Existem pessoas que tornam a nossa caminhada mais especial. Você é uma delas! Queremos compartilhar com você um dos dias mais importantes das nossas vidas.
               </p>
-              <span className="luxury-letter-date">18 DE JULHO DE 2027 · 16 HORAS</span>
+              <span className="luxury-letter-date">18 DE JULHO DE 2027</span>
               <p className="luxury-letter-welcome">
                 {invitation.kind === 'individual' ? 'Será uma alegria ter você conosco.' : 'Será uma alegria ter vocês conosco.'}
               </p>
@@ -56,11 +56,7 @@ export function InvitationExperience({ invitation, onContinue }: { invitation: I
           </div>
           <div className="luxury-envelope-front" />
           <div className="luxury-envelope-flap" />
-          <img
-            className="luxury-wax-seal"
-            src="/seal-ed.svg"
-            alt="Lacre de cera dourada com o monograma E e D"
-          />
+          <img className="luxury-wax-seal" src="/seal-ed.svg" alt="Lacre de cera dourada com o monograma E e D" />
         </div>
       </div>
 
