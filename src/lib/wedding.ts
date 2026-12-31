@@ -14,6 +14,8 @@ export const initialContent = {
   dress: 'Não use branco. Pedimos também que chegue no horário para aproveitar a celebração desde o início.',
   lodging: '', beauty: '', children: '',
   extra: 'Confirme sua presença. O convite é pessoal e não permite convidar outras pessoas. Aguarde o momento indicado para a liberação da mesa de doces. Tire muitas fotos e nos marque! A decoração faz parte do sonho dos noivos; pedimos que não retire os itens. Antes de ir, reserve um tempinho para se despedir dos noivos. Evite confusões e comentários negativos, não atrapalhe o fotógrafo e aproveite a festa!',
+  story_photo: photos[1] ?? '',
+  story_detail_photo: photos[2] ?? '',
   timeline: [] as {title: string; date: string; description: string; photo: string}[],
   schedule: [] as {time: string; title: string}[],
   gallery: photos,
