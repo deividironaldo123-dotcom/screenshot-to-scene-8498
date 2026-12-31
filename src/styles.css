@@ -1039,3 +1039,126 @@ main[data-page="inicio"]>#inicio.hero{justify-content:center}
   .editorial-invitation.is-opening .editorial-envelope-side{animation:none!important}
   .editorial-invitation.is-ready .luxury-letter{transition:none}
 }
+
+
+/* Ornamentos botânicos: ilustrações originais integradas ao editorial do casamento */
+.wedding-site main > .section,
+.wedding-site main > .messages {
+  position: relative;
+  isolation: isolate;
+}
+.wedding-site main > .section > *,
+.wedding-site main > .messages > * {
+  position: relative;
+  z-index: 1;
+}
+.wedding-site main > .section::after,
+.wedding-site main > .messages::after {
+  content: "";
+  position: absolute;
+  z-index: 0;
+  pointer-events: none;
+  background-repeat: no-repeat;
+  background-size: contain;
+  opacity: .16;
+  mix-blend-mode: multiply;
+}
+.wedding-site main > #bem-vindo::after {
+  width: 154px;
+  height: 218px;
+  right: max(3.5%, calc((100% - 1180px) / 2));
+  top: 22px;
+  background-image: url("/floral/bloom.svg");
+}
+.wedding-site main > #historia::after {
+  width: 245px;
+  height: 198px;
+  right: 2.5%;
+  bottom: 16px;
+  background-image: url("/floral/olive-branch.svg");
+  opacity: .12;
+}
+.wedding-site main > #dia::after {
+  width: 230px;
+  height: 186px;
+  left: 1.5%;
+  bottom: 12px;
+  background-image: url("/floral/olive-branch.svg");
+  opacity: .11;
+}
+.wedding-site main > #manual::after {
+  width: 132px;
+  height: 186px;
+  right: 2.5%;
+  top: 20px;
+  background-image: url("/floral/bloom.svg");
+  opacity: .12;
+}
+.wedding-site main > #presentes::after {
+  width: 205px;
+  height: 166px;
+  right: 2%;
+  bottom: 12px;
+  background-image: url("/floral/olive-branch.svg");
+  opacity: .12;
+}
+.wedding-site main > #galeria::after {
+  width: 140px;
+  height: 198px;
+  left: 2%;
+  top: 12px;
+  background-image: url("/floral/bloom.svg");
+  opacity: .10;
+}
+.wedding-site main > #presenca::after {
+  width: 220px;
+  height: 178px;
+  right: 1.5%;
+  bottom: 8px;
+  background-image: url("/floral/olive-branch.svg");
+  opacity: .11;
+}
+.wedding-site main > #mensagens::after {
+  width: 128px;
+  height: 181px;
+  right: 2%;
+  top: 18px;
+  background-image: url("/floral/bloom.svg");
+  opacity: .10;
+}
+@media (max-width: 700px) {
+  .wedding-site main > #bem-vindo::after,
+  .wedding-site main > #manual::after,
+  .wedding-site main > #mensagens::after {
+    width: 92px;
+    height: 130px;
+    right: -8px;
+    top: 8px;
+    opacity: .10;
+  }
+  .wedding-site main > #historia::after,
+  .wedding-site main > #dia::after,
+  .wedding-site main > #presentes::after,
+  .wedding-site main > #presenca::after {
+    width: 145px;
+    height: 118px;
+    right: -12px;
+    left: auto;
+    bottom: 8px;
+    opacity: .09;
+  }
+  .wedding-site main > #galeria::after {
+    width: 84px;
+    height: 118px;
+    left: -8px;
+    top: 4px;
+    opacity: .08;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .wedding-site main > .section::after,
+  .wedding-site main > .messages::after {
+    transition: none;
+    animation: none;
+  }
+}
