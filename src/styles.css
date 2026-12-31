@@ -1162,3 +1162,151 @@ main[data-page="inicio"]>#inicio.hero{justify-content:center}
     animation: none;
   }
 }
+
+
+/* Segunda camada botânica: um pouco mais presente, sem competir com o conteúdo */
+.wedding-site main > .section::after,
+.wedding-site main > .messages::after {
+  opacity: .22;
+}
+.wedding-site main > #historia::after,
+.wedding-site main > #dia::after,
+.wedding-site main > #presentes::after,
+.wedding-site main > #presenca::after {
+  opacity: .19;
+}
+.wedding-site main > .section::before,
+.wedding-site main > .messages::before {
+  content: "";
+  position: absolute;
+  z-index: 0;
+  pointer-events: none;
+  background-repeat: no-repeat;
+  background-size: contain;
+  opacity: .16;
+  mix-blend-mode: multiply;
+}
+.wedding-site main > #bem-vindo::before {
+  width: 112px;
+  height: 158px;
+  left: 2.5%;
+  bottom: 14px;
+  background-image: url("/floral/bloom.svg");
+  transform: rotate(-13deg);
+}
+.wedding-site main > #historia::before {
+  width: 138px;
+  height: 195px;
+  left: 1%;
+  top: 22px;
+  background-image: url("/floral/bloom.svg");
+  transform: rotate(12deg);
+}
+.wedding-site main > #dia::before {
+  width: 175px;
+  height: 142px;
+  right: 2%;
+  top: 18px;
+  background-image: url("/floral/olive-branch.svg");
+  transform: rotate(-12deg);
+}
+.wedding-site main > #manual::before {
+  width: 175px;
+  height: 142px;
+  left: 1%;
+  bottom: 10px;
+  background-image: url("/floral/olive-branch.svg");
+  transform: rotate(12deg);
+}
+.wedding-site main > #presentes::before {
+  width: 105px;
+  height: 148px;
+  left: 2%;
+  top: 15px;
+  background-image: url("/floral/bloom.svg");
+  transform: rotate(-10deg);
+}
+.wedding-site main > #galeria::before {
+  width: 180px;
+  height: 146px;
+  right: 1%;
+  bottom: 12px;
+  background-image: url("/floral/olive-branch.svg");
+  transform: rotate(8deg);
+}
+.wedding-site main > #presenca::before {
+  width: 108px;
+  height: 152px;
+  left: 2%;
+  top: 12px;
+  background-image: url("/floral/bloom.svg");
+  transform: rotate(-14deg);
+}
+.wedding-site main > #mensagens::before {
+  width: 170px;
+  height: 138px;
+  left: 1%;
+  bottom: 12px;
+  background-image: url("/floral/olive-branch.svg");
+  transform: rotate(-8deg);
+}
+.wedding-site main > .photo-divider {
+  position: relative;
+}
+.wedding-site main > .photo-divider::after {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  pointer-events: none;
+  width: 145px;
+  height: 205px;
+  right: 3%;
+  bottom: -12px;
+  background: url("/floral/bloom.svg") center / contain no-repeat;
+  opacity: .20;
+  mix-blend-mode: screen;
+}
+@media (max-width: 700px) {
+  .wedding-site main > .section::after,
+  .wedding-site main > .messages::after {
+    opacity: .14;
+  }
+  .wedding-site main > .section::before,
+  .wedding-site main > .messages::before {
+    opacity: .11;
+  }
+  .wedding-site main > #bem-vindo::before,
+  .wedding-site main > #presentes::before,
+  .wedding-site main > #presenca::before {
+    width: 70px;
+    height: 98px;
+    left: -5px;
+    top: auto;
+    bottom: 8px;
+  }
+  .wedding-site main > #historia::before,
+  .wedding-site main > #manual::before,
+  .wedding-site main > #mensagens::before {
+    width: 105px;
+    height: 85px;
+    left: -9px;
+    bottom: 8px;
+    top: auto;
+  }
+  .wedding-site main > #dia::before,
+  .wedding-site main > #galeria::before {
+    width: 110px;
+    height: 89px;
+    right: -8px;
+    left: auto;
+    top: 8px;
+    bottom: auto;
+  }
+  .wedding-site main > .photo-divider::after {
+    width: 88px;
+    height: 124px;
+    right: 0;
+    bottom: -6px;
+    opacity: .14;
+  }
+}
