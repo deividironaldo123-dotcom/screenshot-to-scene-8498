@@ -5,7 +5,7 @@ import { requireSupabaseAuth } from '@/integrations/supabase/auth-middleware';
 import { contentSchema, inviteSchema, messageSchema, responseSchema, tokenSchema, validateResponseLimits, listSchema } from './wedding.schemas';
 import { photoMime, MESSAGE_PHOTO_LIMIT, photoTypes } from './wedding-media';
 import { publicWedding, publicMessages, resolveMessagePhotos, requireAdmin } from './wedding.server';
-export const getWedding=createServerFn({method:'GET'}).handler(async()=>publicWedding());
+export const getWedding=createServerFn({method:'GET'}).handler(async()=>{setResponseHeader('Cache-Control','no-store, max-age=0');return publicWedding();});
 export const getInvitation=createServerFn({method:'GET'}).inputValidator((d)=>z.string().parse(d)).handler(async({data:token})=>{
  setResponseHeader('Cache-Control','no-store');setResponseHeader('Referrer-Policy','no-referrer');
  if(!tokenSchema.safeParse(token).success)return null;
